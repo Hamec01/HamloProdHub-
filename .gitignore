@@ -1,0 +1,12 @@
+data/
+*.pdb
+*.old
+finish_move.ps1
+/HPEQ/
+/HPDG/
+/HPDG808/
+/HPSAMPLER/
+/_build/
+/_vst3/
+/_backup/
+/_packages/
