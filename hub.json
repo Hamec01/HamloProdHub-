@@ -314,7 +314,7 @@
     {
       "id": "sampler",
       "name": "HPSAMPLER",
-      "about": "Семплер и чоппер",
+      "about": "Семплер и чоппер, стемы",
       "repo": "HPSAMPLER",
       "source": "",
       "build": "sampler",
@@ -325,7 +325,8 @@
         "src",
         "HPBridgeCore",
         "third_party",
-        "assets"
+        "assets",
+        "stems_helper"
       ],
       "defines": [
         "HPSAMPLER_JUCE_DIR={root}/HPDG808/JUCE"

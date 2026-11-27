@@ -42,9 +42,9 @@ P += [
             target="HPDG808_VST3", artefact="HPDG808_artefacts/Release/VST3/HPDG 808.vst3",
             paths=["CMakeLists.txt", "Source", "JUCE"], versionFile="CMakeLists.txt",
             versionRegex=r"HPDG808_VERSION\s+([\d.]+)"),
-    product(id="sampler", name="HPSAMPLER", about="Семплер и чоппер", repo="HPSAMPLER", source="", build="sampler",
+    product(id="sampler", name="HPSAMPLER", about="Семплер и чоппер, стемы", repo="HPSAMPLER", source="", build="sampler",
             target="HPSAMPLER_VST3", artefact="HPSAMPLER_artefacts/Release/VST3/HPSAMPLER.vst3",
-            paths=["CMakeLists.txt", "src", "HPBridgeCore", "third_party", "assets"],
+            paths=["CMakeLists.txt", "src", "HPBridgeCore", "third_party", "assets", "stems_helper"],
             defines=["HPSAMPLER_JUCE_DIR={root}/HPDG808/JUCE"], needsRepo="HPDG808", versionFile="CMakeLists.txt",
             versionRegex=r"project\(HPSAMPLER\s+VERSION\s+([\d.]+)"),
 ]
