@@ -32,7 +32,7 @@ namespace HamloHub
             }
         }
 
-        // HamloHub.exe --cli status | fetch | pull [repo] | build <id|all> | install <id> | remove <id> | rollback <id> | package <id> | zip <file>
+        // HamloHub.exe --cli status | fetch | pull [repo] | build <id|all> | install <id> | remove <id> | rollback <id> | package <id> | zip <file> | release [id|all]
         // Option: --dest <folder> (this run only).
         static int Cli(string[] a)
         {
@@ -62,6 +62,7 @@ namespace HamloHub
                     case "rollback": foreach (var p in ps) Ops.Rollback(p, log); break;
                     case "package": foreach (var p in ps) log(Ops.Package(p)); break;
                     case "zip": Ops.InstallZip(id, log); break;
+                    case "release": log(Release.Make(id == "all" ? Release.Products : ps, log)); break;
                     default: log("Неизвестная команда"); return 2;
                 }
                 return 0;

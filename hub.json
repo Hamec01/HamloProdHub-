@@ -47,7 +47,8 @@
       "versionRegex": "juce_add_plugin\\(HPEQ\\s+VERSION\\s+([\\d.]+)",
       "replaces": [
         "HPEQ.vst3"
-      ]
+      ],
+      "appId": "D5C695C3-B76C-496E-8A25-5F9CCCE0E2CC"
     },
     {
       "id": "tochka",
@@ -66,7 +67,8 @@
         "Plugins/HamloTochka"
       ],
       "versionFile": "Plugins/HamloTochka/CMakeLists.txt",
-      "versionRegex": "\\bVERSION\\s+([\\d.]+)"
+      "versionRegex": "\\bVERSION\\s+([\\d.]+)",
+      "appId": "C40FD550-DC67-4EB2-BAD4-17D470F4578E"
     },
     {
       "id": "comp",
@@ -86,7 +88,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloComp/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloComp/docs/release",
+      "appId": "0C994CAA-AD7D-4725-B8F1-4FA33F5CE56F"
     },
     {
       "id": "udarnik",
@@ -106,7 +110,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloUdarnik/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloUdarnik/docs/release",
+      "appId": "3F558AB1-8EDE-4507-8EF6-DA045F508A5C"
     },
     {
       "id": "redwall",
@@ -126,7 +132,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloRedWall/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloRedWall/docs/release",
+      "appId": "DB23D8D5-5B07-4C3C-9C65-F6A9B975D9C4"
     },
     {
       "id": "mag",
@@ -146,7 +154,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloMag/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloMag/docs/release",
+      "appId": "E9BC4BF4-3B9D-44BA-819D-C72CA0344A9F"
     },
     {
       "id": "verb",
@@ -166,7 +176,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloVerb/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloVerb/docs/release",
+      "appId": "584C3D86-FDC8-4113-831D-90F0DA86E5B6"
     },
     {
       "id": "echo",
@@ -186,7 +198,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloEcho/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloEcho/docs/release",
+      "appId": "7A31623E-66E4-4EEA-8C32-238A2C0F2FB3"
     },
     {
       "id": "zastava",
@@ -206,7 +220,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloZastava/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloZastava/docs/release",
+      "appId": "BA5C24E0-CEBE-4D6B-AF66-6D6D805517E1"
     },
     {
       "id": "shirota",
@@ -226,7 +242,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloShirota/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloShirota/docs/release",
+      "appId": "E7436F00-9ADC-415F-AEDC-55714BCFAB33"
     },
     {
       "id": "fader",
@@ -246,7 +264,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloFader/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloFader/docs/release",
+      "appId": "833F655D-C33B-4C9E-B4ED-D17C4CB0CCB3"
     },
     {
       "id": "revolution",
@@ -266,7 +286,9 @@
       ],
       "needsConfigured": "rack",
       "versionFile": "Plugins/HamloRevolution/CMakeLists.txt",
-      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(\\w+\\s+VERSION\\s+([\\d.]+)",
+      "docs": "Plugins/HamloRevolution/docs/release",
+      "appId": "43D253DF-9F06-4D68-A306-19119E14ECBE"
     },
     {
       "id": "hpdg",
@@ -292,7 +314,8 @@
       "versionLabelRegex": "HPDG_VERSION_LABEL\\s+\"([^\"]+)\"",
       "replaces": [
         "HPDG TESTBETA8.vst3"
-      ]
+      ],
+      "ownInstaller": true
     },
     {
       "id": "808",
@@ -309,7 +332,8 @@
         "JUCE"
       ],
       "versionFile": "CMakeLists.txt",
-      "versionRegex": "HPDG808_VERSION\\s+([\\d.]+)"
+      "versionRegex": "HPDG808_VERSION\\s+([\\d.]+)",
+      "ownInstaller": true
     },
     {
       "id": "sampler",
@@ -333,7 +357,8 @@
       ],
       "needsRepo": "HPDG808",
       "versionFile": "CMakeLists.txt",
-      "versionRegex": "project\\(HPSAMPLER\\s+VERSION\\s+([\\d.]+)"
+      "versionRegex": "project\\(HPSAMPLER\\s+VERSION\\s+([\\d.]+)",
+      "appId": "6D10478E-5944-416A-B1C7-714CA7FF7524"
     }
   ]
 }

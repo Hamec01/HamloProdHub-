@@ -50,6 +50,7 @@ namespace HamloHub
  </Border>
  <Border Grid.Row='1' Padding='20,9' Background='#17181A'>
   <DockPanel>
+   <Button x:Name='SiteBtn' DockPanel.Dock='Right' Content='Для сайта…'/>
    <Button x:Name='ZipBtn' DockPanel.Dock='Right' Content='Установить из ZIP…'/>
    <Button x:Name='DestBtn' DockPanel.Dock='Right' Content='Изменить…'/>
    <TextBlock Text='Устанавливать в:' Foreground='#9C9A94' VerticalAlignment='Center' Margin='0,0,8,0'/>
@@ -94,6 +95,7 @@ namespace HamloHub
             };
             E<Button>("DestBtn").Click += (s, e) => DestMenu();
             E<Button>("ZipBtn").Click += (s, e) => Zip();
+            E<Button>("SiteBtn").Click += (s, e) => Site();
             E<Button>("LogBtn").Click += (s, e) => ShowLog(E<Border>("LogBox").Visibility != Visibility.Visible);
             E<Button>("StopBtn").Click += (s, e) => { if (cts != null) cts.Cancel(); };
             Loaded += (s, e) => { Refresh(); Work("Проверяю GitHub", FetchAll); };
@@ -228,6 +230,20 @@ namespace HamloHub
             var d = new Microsoft.Win32.OpenFileDialog { Filter = "Пакет плагина (*.zip)|*.zip", InitialDirectory = Directory.Exists(Path.Combine(Env.Root, "_packages")) ? Path.Combine(Env.Root, "_packages") : Env.Root };
             if (d.ShowDialog(this) == true && DawClosed()) Work("Установка из ZIP", () => Ops.InstallZip(d.FileName, Log));
         }
+        // Client installers for the site: builds what changed, one Setup .exe per plug-in, manifest.json for the uploader.
+        void Site()
+        {
+            var list = Release.Products;
+            var stale = list.Where(p => products.ContainsKey(p.id) && products[p.id].sourceChanged).Select(p => p.name).ToList();
+            var dirty = list.Where(p => products.ContainsKey(p.id) && products[p.id].dirty).Select(p => p.name).ToList();
+            var msg = "Собрать установщики для клиентов (" + list.Count + "): " + string.Join(", ", list.Select(p => p.name)) + ".\n\n"
+                + "HPDG и HPDG 808 не входят — у них свои установщики.\n"
+                + (stale.Count > 0 ? "\nСначала будут пересобраны: " + string.Join(", ", stale) + ".\n" : "")
+                + (dirty.Count > 0 ? "\nЕсть незакоммиченные правки: " + string.Join(", ", dirty) + " — они попадут в релиз с пометкой «не публиковать».\n" : "")
+                + "\nРезультат: папка _release\\<дата> с .exe, manifest.json и README для загрузки на сайт.";
+            if (MessageBox.Show(this, msg, Title, MessageBoxButton.OKCancel, MessageBoxImage.Question) != MessageBoxResult.OK) return;
+            Work("Установщики для сайта", () => { var d = Release.Make(list, Log); Process.Start("explorer.exe", "\"" + d + "\""); });
+        }
         void DestMenu()
         {
             var m = new ContextMenu { PlacementTarget = E<Button>("DestBtn"), Placement = PlacementMode.Bottom };
@@ -288,7 +304,7 @@ namespace HamloHub
         void Render()
         {
             E<TextBlock>("DestText").Text = Env.Dest;
-            foreach (var n in new[] { "CheckBtn", "EveryBtn", "AllBtn", "DestBtn", "ZipBtn" }) E<Button>(n).IsEnabled = !busy;
+            foreach (var n in new[] { "CheckBtn", "EveryBtn", "AllBtn", "DestBtn", "ZipBtn", "SiteBtn" }) E<Button>(n).IsEnabled = !busy;
             var list = E<StackPanel>("List"); list.Children.Clear();
             if (products.Count == 0) { list.Children.Add(Text("Читаю состояние плагинов…", 14, "#9C9A94")); return; }
             var upd = Env.Catalog.products.Count(p => products[p.id].installed && NeedsUpdate(p, products[p.id], repos[p.repo]));

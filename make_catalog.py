@@ -32,6 +32,22 @@ for n, j, a in [("Comp", "HAMLOCOMP", "Компрессор"), ("Udarnik", "HAML
                      target=N + "_VST3", artefact=f"{N}_artefacts/Release/VST3/{N}.vst3", paths=[s],
                      defines=[f"{j}_JUCE_DIR={{build}}/rack/_deps/juce-src"], needsConfigured="rack",
                      versionFile=s + "/CMakeLists.txt", versionRegex=r"project\(\w+\s+VERSION\s+([\d.]+)"))
+# Client installers (the "Для сайта" release). The AppId is the plug-in's identity in Windows' installed programs:
+# never change one that has shipped, never reuse one. HamloComp, HamloUdarnik and HamloEcho keep the AppId of their
+# own Installer/*.iss; the other effects there copied Echo's AppId by mistake and get their own here.
+APP_IDS = {
+    "rack": "D5C695C3-B76C-496E-8A25-5F9CCCE0E2CC", "tochka": "C40FD550-DC67-4EB2-BAD4-17D470F4578E",
+    "comp": "0C994CAA-AD7D-4725-B8F1-4FA33F5CE56F", "udarnik": "3F558AB1-8EDE-4507-8EF6-DA045F508A5C",
+    "redwall": "DB23D8D5-5B07-4C3C-9C65-F6A9B975D9C4", "mag": "E9BC4BF4-3B9D-44BA-819D-C72CA0344A9F",
+    "verb": "584C3D86-FDC8-4113-831D-90F0DA86E5B6", "echo": "7A31623E-66E4-4EEA-8C32-238A2C0F2FB3",
+    "zastava": "BA5C24E0-CEBE-4D6B-AF66-6D6D805517E1", "shirota": "E7436F00-9ADC-415F-AEDC-55714BCFAB33",
+    "fader": "833F655D-C33B-4C9E-B4ED-D17C4CB0CCB3", "revolution": "43D253DF-9F06-4D68-A306-19119E14ECBE",
+    "sampler": "6D10478E-5944-416A-B1C7-714CA7FF7524",
+}
+for p in P:
+    if p["id"] in APP_IDS and p["repo"] == "HPEQ" and p["source"]:
+        p["docs"] = p["source"] + "/docs/release"
+
 P += [
     product(id="hpdg", name="HPDG", about="Генератор драмов", repo="HPDG", source="", build="hpdg", target="HPDG_VST3",
             artefact="HPDG_artefacts/Release/VST3/HPDG.vst3",
@@ -48,6 +64,11 @@ P += [
             defines=["HPSAMPLER_JUCE_DIR={root}/HPDG808/JUCE"], needsRepo="HPDG808", versionFile="CMakeLists.txt",
             versionRegex=r"project\(HPSAMPLER\s+VERSION\s+([\d.]+)"),
 ]
+for p in P:
+    if p["id"] in APP_IDS:
+        p["appId"] = APP_IDS[p["id"]]
+    else:
+        p["ownInstaller"] = True   # HPDG and HPDG 808: released with their own Installer\*.iss
 R = [dict(id="HPEQ", name="HamloRack и эффекты", url="https://github.com/Hamec01/HPEQ.git", branch="main"),
      dict(id="HPDG", name="HPDG", url="https://github.com/Hamec01/HPDG.git", branch="main"),
      dict(id="HPDG808", name="HPDG 808", url="https://github.com/Hamec01/HPDG808.git", branch="main"),

@@ -16,6 +16,8 @@ namespace HamloHub
     {
         public string id, name, about, repo, source, build, preTarget, target, artefact, needsConfigured, needsRepo;
         public string versionFile, versionRegex, versionLabelRegex;
+        public string appId, docs;      // client installer: Windows AppId (never change once shipped), docs folder in the repo
+        public bool ownInstaller;       // released with its own installer, not by the hub (HPDG, HPDG 808)
         public List<string> paths = new List<string>(), defines = new List<string>(), replaces = new List<string>();
         public string Bundle { get { return Path.GetFileName(artefact); } }
     }
